@@ -1,6 +1,6 @@
 # Adarsh Kr Tiwari — Full-Stack AI Engineer / Forward Deployed Engineer
 
-Personal portfolio: https://updated-cv-three.vercel.app/
+Personal portfolio: https://adarsh-kr-tiwari.vercel.app/
 
 Full-Stack AI Engineer with 3.5+ years of owning production systems end to end, from client requirements and architecture to deployment and reliability.
 

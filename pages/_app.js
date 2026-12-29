@@ -18,7 +18,7 @@ export default function App({ Component, pageProps }) {
         {/*Metadata for Open Graph and Twitter*/}
         <meta property="og:title" content={site_metadata?.title} />
         <meta property="og:description" content={site_metadata?.desc} />
-        <meta property="og:image" content="https://updated-cv-three.vercel.app/images/og-image.jpeg" />
+        <meta property="og:image" content="https://adarsh-kr-tiwari.vercel.app/images/og-image.jpeg" />
 
         {/*<meta property="og:image:width" content="1280" />
         <meta property="og:image:height" content="731" />
@@ -31,7 +31,7 @@ export default function App({ Component, pageProps }) {
 
         <meta property="twitter:title" content={site_metadata?.title} />
         <meta property="twitter:description" content={site_metadata?.desc} />
-        <meta property="twitter:image" content="https://updated-cv-three.vercel.app/images/og-image.jpeg" />
+        <meta property="twitter:image" content="https://adarsh-kr-tiwari.vercel.app/images/og-image.jpeg" />
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:domain" content={site_metadata?.hostname} />
 

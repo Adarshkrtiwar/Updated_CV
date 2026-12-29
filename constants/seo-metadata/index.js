@@ -7,7 +7,7 @@ export const site_metadata = {
   keywords: `Adarsh Kr Tiwari, Adarsh Tiwari, ${roleKeywords}`,
   author: "Adarsh Kr Tiwari",
   theme: "#f8f8f8",
-  hostname: "https://updated-cv-three.vercel.app/",
+  hostname: "https://adarsh-kr-tiwari.vercel.app/",
   home: {
     title: "Adarsh Kr Tiwari | Forward Deployed AI Engineer",
     desc: "Full-Stack AI Engineer and Forward Deployed Engineer. I turn customer problems into production AI systems: LLM agents, RAG, multi-agent orchestration and cloud infrastructure."

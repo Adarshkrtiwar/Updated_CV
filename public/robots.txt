@@ -4,4 +4,4 @@ Disallow:
 Disallow: /*.json
 Crawl-delay: 60
 
-Sitemap: https://updated-cv-three.vercel.app//sitemap.xml
+Sitemap: https://adarsh-kr-tiwari.vercel.app//sitemap.xml
