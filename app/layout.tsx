@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name}, full-stack AI engineer`, template: `%s | ${site.name}` },
   description:
     "Full-stack AI engineer. Built FixCars.ai, a live car-diagnostics agent on LangGraph and GPT-4o. Looking for forward deployed and AI engineering roles.",
-  openGraph: { type: "website", siteName: site.name },
+  openGraph: { type: "website", locale: "en_GB", siteName: site.name },
   twitter: { card: "summary_large_image" },
 };
 
@@ -23,7 +23,7 @@ const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.docu
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

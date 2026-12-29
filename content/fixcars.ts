@@ -1,12 +1,7 @@
 /**
  * Everything in [SQUARE BRACKETS] is waiting for a real value.
  * Fill these from logs and evaluation notes. An interviewer will ask about each one.
- *
- * The live site hides whatever still has a placeholder in it. Local and preview builds show it.
- * The trace appears once every row is filled; failures and measured rows appear one by one.
  */
-const live = process.env.VERCEL_ENV === "production";
-export const ready = (item: unknown) => !live || !/\[[A-Z]/.test(JSON.stringify(item));
 
 /** One real case. Add or remove steps to match the tools that actually fired. */
 export const trace: { step: string; value: string[]; note: string }[] = [

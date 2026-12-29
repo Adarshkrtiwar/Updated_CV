@@ -11,9 +11,9 @@ export function Footer() {
         {site.email}
       </a>
       <p className="mt-6 flex flex-wrap gap-x-8">
-        <a className="link tap" href={site.whatsapp}>WhatsApp</a>
         <a className="link tap" href={site.github}>GitHub</a>
         <a className="link tap" href={site.linkedin}>LinkedIn</a>
+        <a className="link tap" href={site.whatsapp}>WhatsApp</a>
       </p>
     </footer>
   );

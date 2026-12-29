@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Diagram } from "@/components/Diagram";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
-import { context, failures, measured, ready, trace } from "@/content/fixcars";
+import { context, failures, measured, trace } from "@/content/fixcars";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -47,51 +47,47 @@ export default function FixCars() {
         </div>
       </section>
 
-      {ready(trace) && (
-        <Reveal className="section">
-          <h2 className="h2">One diagnosis, end to end</h2>
-          <dl className="mt-8 border-b border-rule">
-            {trace.map(t => (
-              <div key={t.step} className={ROW}>
-                <dt className="font-mono text-[14px] leading-[1.7] text-muted">{t.step}</dt>
-                <dd className="grid gap-x-10 gap-y-1 lg:grid-cols-2">
-                  <div className="font-mono text-[14px] leading-[1.7]">
-                    {t.value.map(v => <div key={v}>{v}</div>)}
-                  </div>
-                  <div className="text-[16px]">{t.note}</div>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      )}
+      <Reveal className="section">
+        <h2 className="h2">One diagnosis, end to end</h2>
+        <dl className="mt-8 border-b border-rule">
+          {trace.map(t => (
+            <div key={t.step} className={ROW}>
+              <dt className="font-mono text-[14px] leading-[1.7] text-muted">{t.step}</dt>
+              <dd className="grid gap-x-10 gap-y-1 lg:grid-cols-2">
+                <div className="font-mono text-[14px] leading-[1.7]">
+                  {t.value.map(v => <div key={v}>{v}</div>)}
+                </div>
+                <div className="text-[16px]">{t.note}</div>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
 
-      {failures.some(ready) && (
-        <Reveal className="section">
-          <h2 className="h2">What broke</h2>
-          <div className="mt-8 border-b border-rule">
-            {failures.filter(ready).map((f, i) => (
-              <dl key={i} className="grid gap-y-3 border-t border-rule py-7">
-                {[
-                  ["Failure", f.failure],
-                  ["Why", f.why],
-                  ["Fix", f.fix],
-                ].map(([k, v]) => (
-                  <div key={k} className="grid gap-x-10 sm:grid-cols-[120px_minmax(0,31em)]">
-                    <dt className="font-mono text-[14px] leading-[1.9] text-muted">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            ))}
-          </div>
-        </Reveal>
-      )}
+      <Reveal className="section">
+        <h2 className="h2">What broke</h2>
+        <div className="mt-8 border-b border-rule">
+          {failures.map((f, i) => (
+            <dl key={i} className="grid gap-y-3 border-t border-rule py-7">
+              {[
+                ["Failure", f.failure],
+                ["Why", f.why],
+                ["Fix", f.fix],
+              ].map(([k, v]) => (
+                <div key={k} className="grid gap-x-10 sm:grid-cols-[120px_minmax(0,31em)]">
+                  <dt className="font-mono text-[14px] leading-[1.9] text-muted">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ))}
+        </div>
+      </Reveal>
 
       <Reveal className="section">
         <h2 className="h2">Outcomes</h2>
         <dl className="mt-8 border-b border-rule font-mono text-[14px]">
-          {measured.filter(ready).map(([value, label]) => (
+          {measured.map(([value, label]) => (
             <div key={label} className={`${ROW} items-baseline`}>
               <dt className="order-2">{label}</dt>
               <dd className="text-[20px] leading-snug tracking-tight">{value}</dd>

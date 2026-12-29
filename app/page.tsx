@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Diagram } from "@/components/Diagram";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
-import { metrics, projects } from "@/content/site";
+import { clientWork, metrics, projects } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -36,6 +36,18 @@ export default function Home() {
         </div>
         <Diagram />
       </section>
+
+      <Reveal className="section">
+        <h2 className="h2">How I work with clients</h2>
+        <dl className="mt-8 border-b border-rule">
+          {clientWork.map(([k, v]) => (
+            <div key={k} className="grid gap-x-10 gap-y-1 border-t border-rule py-4 sm:grid-cols-[120px_minmax(0,31em)]">
+              <dt className="font-mono text-[14px] leading-[1.9] text-muted">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
 
       <Reveal className="section">
         <h2 className="h2">Other work</h2>

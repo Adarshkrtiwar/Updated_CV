@@ -3,7 +3,12 @@ export const site = {
   name: "Adarsh Kr Tiwari",
   role: "Full-stack AI engineer",
   company: "BuilderMonkey",
-  location: "India · open to relocation",
+  location: "India",
+  authorisation: [
+    "UK: visa sponsorship required",
+    "US: visa sponsorship required",
+    "Open to relocation, available in [X] weeks",
+  ],
   seeking: "Forward deployed and AI engineering roles",
   email: "adarsh7576061625@gmail.com",
   whatsapp: "https://wa.me/916377544705",
@@ -48,6 +53,47 @@ export const projects: { title: string; line: string; stack: string; links: [lab
   },
 ];
 
+/** How client work runs, shown on the homepage. */
+export const clientWork = [
+  ["Requirements", "I run requirements sessions directly with founders and client stakeholders."],
+  ["Scope", "Clients often start with a problem, not a specification. I turn it into a scope the team can build. [ONE REAL EXAMPLE: WHAT THEY ASKED FOR, WHAT WE BUILT]"],
+  ["Changes", "Requirements move mid-build. [WHAT I DO WHEN THEY DO, WITH ONE REAL EXAMPLE]"],
+  ["Delivery", "I have taken four client platforms from first call to production: Cony Car Rental, Rental Confirmation, Proficient PR and service.buildermonkey.com."],
+  ["After launch", "I own the AWS infrastructure for seven live domains, so problems after launch come to me."],
+];
+
+/** Architectural calls. What was chosen is from the resume; the alternative and the reason are Adarsh's to fill in. */
+export const decisions = [
+  {
+    title: "One database schema per tenant",
+    where: "Ebliss Cloud",
+    chose: "Each tenant gets its own PostgreSQL schema, a namespaced Redis cache and permissions read from JWT claims.",
+    rejected: "[ALTERNATIVE CONSIDERED]",
+    why: "[REASON, AND WHAT IT COST]",
+  },
+  {
+    title: "Redis pub/sub between booking services",
+    where: "BuilderMonkey",
+    chose: "Customer, admin and notifications run as three services and pass status updates as events.",
+    rejected: "[ALTERNATIVE CONSIDERED]",
+    why: "[REASON, AND WHAT IT COST]",
+  },
+  {
+    title: "Sessions in Redis",
+    where: "BuilderMonkey",
+    chose: "Services hold no session state, so more of them can run behind Nginx.",
+    rejected: "[ALTERNATIVE CONSIDERED]",
+    why: "[REASON, AND WHAT IT COST]",
+  },
+  {
+    title: "One agent, six narrow tools",
+    where: "FixCars.ai",
+    chose: "LangGraph runs the reasoning. GPT-4o picks from six function-calling tools, each with one job.",
+    rejected: "[ALTERNATIVE CONSIDERED]",
+    why: "[REASON, AND WHAT IT COST]",
+  },
+];
+
 export const roles: {
   company: string; title: string; dates: string; place: string; summary: string;
   metrics: [string, string][]; points: string[];
@@ -56,9 +102,9 @@ export const roles: {
     company: "BuilderMonkey",
     title: "Software Developer II, full-stack AI",
     dates: "Nov 2025 – present",
-    place: "Ghaziabad",
+    place: "Ghaziabad, India",
     summary:
-      "I co-lead a team of ten that runs several client platforms at once. I built FixCars.ai and own the AWS infrastructure.",
+      "I co-lead a team of ten that runs several client platforms at once. I run architecture and code review, built FixCars.ai and own the AWS infrastructure.",
     metrics: [
       ["p95 latency", "320 ms → 180 ms"],
       ["release time", "2 h → 15 min"],
@@ -66,29 +112,27 @@ export const roles: {
       ["concurrent users", "2,000+ at <1% errors"],
     ],
     points: [
-      "Built the FixCars.ai agent: LangGraph, six GPT-4o tools, retrieval over repair guidance, photo and voice input.",
-      "Took four client platforms from requirements to production, including the migrations.",
-      "Split a booking system into customer, admin and notification services over Redis pub/sub, with HDFC payments and 15+ permission levels.",
-      "Cut latency with Redis caching, query tuning and CloudFront. Moved sessions into Redis so services scale behind Nginx.",
-      "Automated the deployment pipelines, containerised the services and wrote the Kubernetes manifests that autoscale staging.",
-      "Run sprint planning, architecture review and code review.",
+      "API latency was 320 ms at p95. [WHAT WAS SLOW.] I chose Redis caching, query tuning and CloudFront over [ALTERNATIVE], and accepted [TRADE-OFF]. It is now 180 ms.",
+      "Releases took two hours. I put [TIME SPENT] into automated pipelines ahead of [WORK THAT WAITED]. A release now takes 15 minutes, with no downtime.",
+      "Pages took 3.8 s to show their main content. I moved them to server rendering and incremental regeneration behind CloudFront, and accepted [TRADE-OFF]. They now take 2.2 s.",
+      "I containerised the services and wrote Kubernetes manifests that autoscale staging. Production runs on [WHAT IT RUNS ON], because [REASON].",
     ],
   },
   {
     company: "Doodhvale Farms",
     title: "Associate Software Developer",
     dates: "Aug 2023 – Nov 2025",
-    place: "New Delhi",
+    place: "New Delhi, India",
     summary:
-      "The only engineer on every web product for more than two years. I joined as an intern in March 2023 and was promoted that August.",
+      "The only engineer on every web product for more than two years, so every technical call was mine. I joined as an intern in March 2023 and was promoted that August.",
     metrics: [
       ["applications", "15+"],
       ["REST APIs", "100+"],
     ],
     points: [
-      "Built customer portals, admin dashboards and product catalogues in Next.js, on a shared component library.",
-      "Wrote the APIs behind them: JWT auth, scheduled invoices and HDFC checkout.",
-      "Ran hosting, DNS, SSL and releases. Added Nginx rate limits and filtering rules against malicious traffic.",
+      "One engineer had to maintain more than 15 applications. I built a shared component library instead of [ALTERNATIVE]. It cost [TIME SPENT] and saved [TIME OR WORK SAVED].",
+      "I ran hosting, DNS, SSL and releases myself instead of [ALTERNATIVE]. The cost was [TRADE-OFF].",
+      "Production was getting malicious traffic. I added rate limits and filtering rules in Nginx rather than [ALTERNATIVE]. [WHAT CHANGED.]",
     ],
   },
   {
@@ -96,7 +140,8 @@ export const roles: {
     title: "Machine Learning Intern",
     dates: "Jun – Jul 2022",
     place: "",
-    summary: "Built a property price model in Python: regression, tuned with GridSearchCV.",
+    summary:
+      "Built a property price model in Python. I chose regression tuned with GridSearchCV over [ALTERNATIVE], because [REASON].",
     metrics: [["accuracy", "81.8%"]],
     points: [],
   },
@@ -109,5 +154,5 @@ export const skills = [
   ["Frontend", "Next.js, React, React Native, Redux Toolkit, React Query, Tailwind CSS"],
   ["Data", "PostgreSQL, MySQL, MongoDB, Redis, TypeORM, Mongoose"],
   ["Infrastructure", "AWS (EC2, S3, RDS, CloudFront), Docker, Kubernetes, Nginx, GitHub Actions, Linux, Sentry"],
-  ["Payments", "HDFC Payment Gateway, PayPal"],
+  ["Payments", "HDFC Bank payment gateway, PayPal"],
 ];
