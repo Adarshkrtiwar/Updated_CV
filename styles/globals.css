@@ -97,7 +97,7 @@
 
   /* Navbar */
   .nav_link {
-    @apply flex flex-col justify-center items-center py-1 px-2 rounded cursor-pointer active:bg-white dark:active:bg-gray-700 dark:text-offwhite;
+    @apply flex flex-col justify-center items-center py-1 px-1 sm:px-2 rounded cursor-pointer active:bg-white dark:active:bg-gray-700 dark:text-offwhite;
   }
 
   .nav_link_active {
@@ -118,6 +118,10 @@
   }
 
   /* Project */
+  .tech_chip {
+    @apply inline-flex items-center text-xs font-medium rounded-full px-2.5 py-1 bg-purple-500/10 text-purple-800 border border-purple-500/20 dark:bg-teal-400/10 dark:text-teal-200 dark:border-teal-400/25;
+  }
+
   .project_card {
     @apply rounded-2xl border-[.5px] border-gray-700/20 overflow-hidden active:bg-purple-600/10 dark:border-offwhite/60;
   }

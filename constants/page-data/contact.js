@@ -1,37 +1,15 @@
-import links from "./links"
+import links from "./links";
 
 export const contactPageData = {
-  intro: "Connect with me to explore exciting opportunities or discuss collaborative ventures. Whether you have a project in mind, want to share insights, or just chat about the ever-evolving tech landscape, I'm all ears. Drop me a message through the form below or social platforms, and let's turn ideas into reality.",
-  form_title: "Love to hear from you, Get in touch 👋",
+  intro:
+    "I'm looking for Forward Deployed Engineer and AI Engineer roles where I can work directly with customers and ship AI systems into production. Recruiters and hiring managers: send a message below or email me. I usually reply within a day.",
+  form_title: "Hiring for an FDE / AI role? Let's talk 👋",
   alternative: {
-    telegram: links.telegram,
-    email: "adarsh7576061625@gmail.com"
+    email: links.email
   },
+  availability: "Notice period: 30 days (negotiable) · Open to remote, hybrid and relocation",
   socials: [
-    {
-      id: 1,
-      name: "Twitter",
-      link: links.twitter
-    },
-    {
-      id: 2,
-      name: "Linkedin",
-      link: links.linkedin
-    },
-    {
-      id: 3,
-      name: "Github",
-      link: links.github
-    },
-        {
-      id: 4,
-      name: "Facebook",
-      link: links.facebook
-    },
-    {
-      id: 5,
-      name: "Instagram",
-      link: links.instagram
-    }
+    { id: 1, name: "Linkedin", link: links.linkedin },
+    { id: 2, name: "Github", link: links.github }
   ]
-}
+};

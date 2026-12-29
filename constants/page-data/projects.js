@@ -1,475 +1,139 @@
+import links from "./links";
+
 export const projectPageData = {
   intro:
-    "Dive into my projects! See how I create cool web apps and tackle backend challenges using MERN stack. It's a journey of coding magic – join me in exploring innovation!",
-  web_projects: [
+    "Production systems I've designed and shipped for real users and paying clients, with AI products first. Open any card for the architecture and the outcomes.",
+  projects: [
     {
-      id: "000112",
-      cover: "/images/cover_images/slice-url.jpg",
-      name: "Slice-URL",
-      desc: "A free and Easy-to-Use URL-Shortener app built with MERN Stack for Efficient Link Management. Easily shorten, customize, and track your links to boost engagement and optimize digital marketing strategies.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Firebase",
-          style: "badge_firebase"
-        },
-        {
-          name: "Zustand",
-          style: "badge_nextjs"
-        },
-        {
-          name: "React-Query",
-          style: "badge_react_query"
-        },
-        {
-          name: "Nodejs",
-          style: "badge_node"
-        },
-        {
-          name: "Expressjs",
-          style: "badge_nextjs"
-        },
-        {
-          name: "MongoDB",
-          style: "badge_mongo"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://slice-url.vercel.app/"
-      },
+      id: "fixcars",
+      featured: true,
+      category: "AI Product",
+      name: "FixCars.ai",
+      period: "BuilderMonkey · 2025 – Present",
+      desc: "A live AI car-diagnostics product. Drivers describe symptoms or upload dashboard photos and get ranked fault probabilities, repair steps and cost estimates from a multi-agent LLM system.",
+      tech: ["LangGraph", "GPT-4o", "Function calling", "RAG", "Vision", "Voice AI", "NestJS", "Next.js"],
+      links: { live: links.fixcars },
       details: {
-        title: "Slice-URL",
-        desc: "This is another hobby project I created to supercharge my MERN stack skills. This project has helped me a lot in updating my knowledge. Building projects is a great way to learn new things or enhance existing skills. It has been a great journey! ☺️",
+        problem:
+          "Car owners can't judge what's wrong with their vehicle or what a fair repair costs. Generic chatbots hallucinate fixes and can't read OBD codes or dashboard warning lights.",
+        solution:
+          "A LangGraph-orchestrated agent behind a NestJS orchestrator, calling 6 GPT-4o tools and grounding every answer in cited repair guidance through RAG.",
         features: [
-          "👥 User Authentication: Create an account and log in securely.",
-          "🔒 Password Management: Change passwords with ease and security.",
-          "✂️ URL Shortening: Effortlessly shorten long URLs.",
-          "📝 Custom Link Alias: Customize your short URLs to make them memorable.",
-          "📊 Analytics Dashboard: Track click rates and engagement metrics for each link.",
-          "🖥️ Responsive Design: Access the app seamlessly across devices.",
-          "📲 PWA (Progressive Web App): Install the app on your device for a native-like experience.",
-          "🔗 Link Click Source Tracking: Monitor and analyze where your link clicks are coming from.",
-          "🌙 Dark Mode: Enjoy a dark theme option for a better viewing experience in low light."
+          "6 function-calling tools: OBD-II parser, symptom classifier, NHTSA vehicle DB lookup, solution generator, parts pricer, mechanic finder",
+          "RAG over repair guidance, so answers come with citations",
+          "Vision diagnostics from dashboard-warning photos",
+          "Voice AI mechanic for hands-free conversations",
+          "Outputs evaluated against real diagnosis cases; failures analysed by type and prompts/tools refined before release",
+          "Owned end to end: architecture, build, deployment and production reliability"
         ]
       }
     },
     {
-      id: "000111",
-      cover: "/images/cover_images/spend-sync.jpg",
-      name: "Spend-Sync",
-      desc: "Spend-Sync is a user-friendly expense tracker app that helps you effortlessly manage and monitor your spending habits. Stay organized and gain insights into your financial health with Spend-Sync. Try it now!",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Appwrite",
-          style: "badge_react_query"
-        },
-        {
-          name: "Zustand",
-          style: "badge_nextjs"
-        },
-        {
-          name: "React-Query",
-          style: "badge_react_query"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://speend-sync.vercel.app/"
-      },
+      id: "ebliss",
+      featured: true,
+      category: "Multi-tenant SaaS",
+      name: "Ebliss Cloud Infrastructure Platform",
+      period: "2024 – Present",
+      desc: "A multi-tenant SaaS for cloud server management, client onboarding, billing and DevOps monitoring, live on 3 subdomains (control, nexus and logic.eblissinfosys.com).",
+      tech: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker", "AWS"],
+      links: { live: links.ebliss },
       details: {
-        title: "Spend-Sync",
-        desc: "I embarked on the journey of building Spend-Sync with the goal of tracking personal expenses and aiding others in managing their finances. The process brought me joy as I transformed ideas into a real-life application, witnessing its utility firsthand. From inception to completion, coding this project was more than a task—it was a passion. Now, with Spend-Sync ready, I find joy in knowing that it will make life easier for many.",
+        problem:
+          "The business needed a single platform to onboard clients, manage servers, bill automatically and monitor infrastructure, with strict isolation between tenants.",
+        solution:
+          "Schema-per-tenant PostgreSQL, namespaced Redis caching and JWT-claim RBAC, with automated billing on cron and HDFC payments.",
         features: [
-          "👥 Authentication with email & password, Google, and GitHub",
-          "🗑️ Trash feature",
-          "✏️ Expense management: Create, read, delete, update",
-          "📥 Download expenses as PDF: Filtered by date range",
-          "🔍 Search functionality",
-          "📅 Today's expenses: Displayed with total amount",
-          "🚪 Logout functionality",
-          "🌙 Dark theme feature",
-          "📱 PWA feature: Install the web app on devices for quick access, just like a regular app from an app store"
+          "Tenant isolation with a PostgreSQL schema-per-tenant design",
+          "Namespaced Redis caching and JWT-claim-based RBAC",
+          "Automated cron-based invoicing with HDFC payment integration",
+          "Client onboarding, server management and DevOps monitoring dashboards",
+          "Containerised with Docker and deployed on AWS"
         ]
       }
     },
     {
-      id: "111",
-      cover: "/images/cover_images/linkbridge.jpg",
-      name: "LinkBridge",
-      desc: "LinkBridge is a full-stack MERN linktree application designed to help you organize your social media and other links in one convenient location. With LinkBridge, you can create your own profile, essentially a single-page website, in just a few moments.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "React-Query",
-          style: "badge_react_query"
-        },
-        {
-          name: "Nodejs",
-          style: "badge_node"
-        },
-        {
-          name: "MongoDB",
-          style: "badge_mongo"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://linkbridge.vercel.app"
-      },
+      id: "client-platforms",
+      featured: true,
+      category: "Client Delivery",
+      name: "4 Client Production Platforms",
+      period: "BuilderMonkey · 2025 – Present",
+      desc: "Cony Car Rental, Rental Confirmation, Proficient PR and service.buildermonkey.com, each delivered end to end from client requirements to production and migration.",
+      tech: ["NestJS", "Next.js", "PostgreSQL", "Redis pub/sub", "AWS", "HDFC Payments"],
+      links: { live: "https://service.buildermonkey.com" },
       details: {
-        title: "LinkBridge",
-        desc: "This project represents a significant milestone in my journey as a mern-stack developer. I poured my heart and soul into crafting this application, leveraging my MERN stack skills and embracing the principles of clean code and industry best practices.",
+        problem:
+          "Several clients needed production booking and service platforms at the same time, each with its own workflows, payments and permissions.",
+        solution:
+          "I owned requirements with client stakeholders, plus architecture, build, deployment and migration, on a shared NestJS / Next.js / PostgreSQL / Redis / AWS stack.",
         features: [
-          "👥 Authentication with email & password, Google, and GitHub",
-          "🔑 Forgot password functionality",
-          "🔒 Secure password change",
-          "💼 Update account details",
-          "🖼 Change profile photo",
-          "🔗 Add custom links with title, URL & icon",
-          "🌐 Add social media links",
-          "🎨 Customize with predefined themes",
-          "🎨 Create your own theme",
-          "📝 Change fonts",
-          "🚪 Logout functionality",
-          "🌙 Dark theme feature",
-          "📈 Link stats (showing how many times and at what times your links get clicked)",
-          "📱 PWA feature: Install the web app on devices for quick access, just like a regular app from an app store"
+          "400+ production APIs serving 10,000+ active users",
+          "Event-driven booking architecture on Redis pub/sub decoupling the customer, admin and notification services",
+          "RBAC across 15+ permission levels and HDFC payment flows",
+          "p95 latency cut from 320 ms to 180 ms; 2,000+ concurrent users at <1% error rate",
+          "99.9% uptime across 7 production domains with zero-downtime releases",
+          "Release time cut from 2 hours to 15 minutes; LCP improved ~40% (3.8 s → 2.2 s)"
         ]
       }
     },
     {
-      id: 1,
-      cover: "/images/cover_images/rainbownote_cover.jpg",
-      name: "Rainbownote",
-      desc: "A vibrant MERN note app with GitHub login, trash management, and public note sharing. Personalize notes with covers, icons, and enjoy the sleek TinyMCE editor. Powered by Vite React, Appwrite, React-Hook-Form, React-Query, and Tailwind CSS.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "React-Query",
-          style: "badge_react_query"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://latest-ashy.vercel.app/"
-      },
+      id: "brandsetu",
+      featured: true,
+      category: "AI Agency Platform",
+      name: "BrandSetu",
+      period: "Live",
+      desc: "Website and lead-generation platform for BrandSetu, a Mumbai digital agency that takes local businesses online and offers AI automation, AI agents, chatbots and voice agents.",
+      tech: ["Next.js", "Tailwind CSS", "Vercel", "SEO / AEO"],
+      links: { live: "https://brandsetu-two.vercel.app/" },
       details: {
-        title: "Rainbownote",
-        desc: "I created this note app to practice Appwrite and enhance my React-Query skills. Building this app supercharged my React-Query and Appwrite proficiency. I implemented various features, drawing inspiration from other note-taking apps. I thoroughly enjoyed this project-building journey.",
+        problem:
+          "Local businesses (gyms, boutiques, clinics, restaurants, salons, coaching institutes) need a simple way to understand, scope and buy websites, SEO, marketing and AI automation.",
+        solution:
+          "A fast, SEO-optimised Next.js site with interactive self-serve tools that turn visitors into qualified leads.",
         features: [
-          "🔐 Authentication with appwrite",
-          "🌐 OAuth Provider (Social login with GitHub) ",
-          "✅ Share note with public by publishing",
-          "📝 CRUD operation with note",
-          "❤️ Mark note as favourite",
-          "🗑️ Move note to trash",
-          "🔍 Search functionality",
-          "⚙️ Logout functionality",
-          "🖼️ Icon & cover adding functionality"
+          "Interactive project scope builder for prospective clients",
+          "WhatsApp link generator and app development cost guide as free tools",
+          "Service pages for AI automation, AI agent development, AI chatbots, AI voice agents and AI search (AEO)",
+          "Free demo and free audit flows for lead capture",
+          "Optimised for Google Search, Google Maps and local SEO"
         ]
       }
     },
     {
-      id: 2,
-      cover: "/images/cover_images/tech-canvas.jpg",
-      name: "Tech-Canvas",
-      desc: "A Next.js-powered blog platform for exploring the latest in tech trends, tutorials, and insights. Optimized for SEO and user-friendly experience.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Next.js",
-          style: "badge_nextjs"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://latest-ashy.vercel.app//"
-      },
+      id: "doodhvale",
+      category: "Full-Stack · Sole Engineer",
+      name: "Doodhvale Farms Web Platform",
+      period: "2023 – 2025",
+      desc: "The company's entire web stack, built and run single-handedly: customer portals, admin dashboards, product catalogues and payment flows.",
+      tech: ["Next.js", "React", "Node.js", "Tailwind CSS", "Nginx", "AWS S3"],
+      links: {},
       details: {
-        title: "Tech-Canvas",
-        desc: "I created this blog platform to practice my web development skills, using Next.js for the project. Building this platform boosted my confidence in handling full-stack projects. I introduced a global search bar, allowing users to search throughout the entire application—a feature I implemented for the first time in this project. Additionally, I added a tag feature to each blog post and incorporated Firebase storage. The entire journey was enjoyable, and I gained valuable real-world project-building experience.",
+        problem:
+          "The company needed customer-facing portals, internal dashboards and payment flows, with no other web engineer on the team.",
+        solution:
+          "As the sole engineer for 2+ years, I designed, built, deployed and secured every web product.",
         features: [
-          "🔐 Secure admin panel",
-          "🔍 Search functionality",
-          "✅ Markdown support",
-          "📝 CRUD operations for blogs",
-          "🔄 SSR and SSG for enhanced performance",
-          "🖼️ Firebase integration for file uploads",
-          "📄 Pagination for a smooth browsing experience"
+          "15+ full-stack applications and a reusable component library",
+          "100+ REST APIs with JWT auth and SSR session handling",
+          "Cron-based invoice generation and HDFC payment checkout",
+          "Full deployment pipeline: Vercel, Linux/Nginx, AWS S3, DNS, SSL",
+          "Nginx rate-limiting and WAF-style rules against malicious traffic"
         ]
       }
     },
     {
-      id: 3,
-      cover: "/images/cover_images/dev-portfolio.jpg",
-      name: "Dev-Portfolio",
-      desc: "My personal portfolio website built with Next.js & Tailwind CSS. Explore my projects, skills, and journey as a MERN stack developer. Let's connect and build the future together",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Next.js",
-          style: "badge_nextjs"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://latest-ashy.vercel.app/"
-      },
+      id: "ml-pricing",
+      category: "Machine Learning",
+      name: "Real-Estate Price Prediction",
+      period: "Technex, IIT (BHU) · 2022",
+      desc: "A regression model that predicts property prices from listing features, tuned with GridSearchCV to 81.8% accuracy.",
+      tech: ["Python", "Regression", "GridSearchCV"],
+      links: { github: links.github },
       details: {
-        title: "Dev-Portfolio",
-        desc: "In my quest to design my portfolio, I faced the challenge of limited design knowledge. After exploring various portfolios for inspiration, I finally crafted mine using Next.js and Tailwind CSS. This journey taught me the importance of perseverance and adaptability, showcasing my commitment to enhancing both coding and design skills in the ever-evolving world of web development.",
-        features: [
-          "🏠 Home page for a welcoming introduction",
-          "👤 About page to share my background and skills",
-          "📧 Contact page for easy communication",
-          "💼 Projects page showcasing my work",
-          "📚 Blogs page to share insights and experiences"
-        ]
-      }
-    },
-    {
-      id: 44,
-      cover: "/images/cover_images/due-cash.jpg",
-      name: "Due-Cash",
-      desc: "A powerful React app designed to effortlessly manage due cash for shops or individuals. Simplify your financial tracking and stay organized. ",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Nodejs",
-          style: "badge_node"
-        },
-        {
-          name: "MongoDB",
-          style: "badge_mongo"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://due-cash.vercel.app/"
-      },
-      details: {
-        title: "Due-Cash",
-        desc: "I created this project to practice my frontend React skills. It was based on my own idea, aimed at helping people manage their shops or businesses. As I worked on the project, my React skills improved significantly, and I thoroughly enjoyed the journey of creating it. This project has been an exciting and fulfilling experience for me.",
-        features: [
-          "🌐 Create & log in to an account",
-          "🚀 Logout functionality",
-          "📱 Logout from all devices",
-          "📝 Create customer records",
-          "🛒 Create bought records",
-          "🔄 Automatically calculate due-cash",
-          "🌐 App language switching between Bengali and English",
-          "🔍 Filter customer records by customer name",
-          "✏️ Update & delete records"
-        ]
-      }
-    },
-    {
-      id: 4,
-      cover: "/images/cover_images/ichat.jpg",
-      name: "iChat",
-      desc: "Realtime chat app built with Next.js and Firebase, revolutionizing instant messaging with speed and precision!",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Next.js",
-          style: "badge_nextjs"
-        },
-        {
-          name: "Firebase",
-          style: "badge_firebase"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://ichat-1343.netlify.app/"
-      },
-      details: {
-        title: "iChat",
-        desc: "I built this chat app out of excitement, leveraging the real-time sync power of Firebase. I thoroughly enjoyed the journey, and the excitement peaked when I finished the project. Being able to chat using my own app was a great achievement for me.",
-        features: [
-          "🔐 Authentication with firebase",
-          "🚪 Logout functionality",
-          "💬 Send and receive messages",
-          "🔊 Sound play when new messages arrive",
-          "🗣️ Chat capability with both myself and other users"
-        ]
-      }
-    },
-    {
-      id: 5,
-      cover: "/images/cover_images/phone-book.jpg",
-      name: "Phone-Book",
-      desc: "Phone-Book is an awesome contacts management web application. In this application you can create a free account and store contact information. By using this app you can create,edit,delete contact easily.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Next.js",
-          style: "badge_nextjs"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://phone-b00k.vercel.app/"
-      },
-      details: {
-        title: "Phone-Book",
-        desc: "After learning Next.js, I had a plan to create a phone book web app for storing phone numbers from my contacts. As I started working on it, I realized the potential to make it a multi-user platform. I added account creation and login functionalities, allowing anyone to store and access their phone numbers from anywhere. Completing this project was a significant achievement for me, especially after learning Next.js 13.",
-        features: [
-          "🔐 Secure authentication with (email & password)",
-          "📧 Email verification",
-          "🔑 Forgot password functionality",
-          "📇 Create, edit, and delete contacts effortlessly",
-          "🔒 Enhanced privacy with secret key - As a Developer I can't access user phone numbers"
-        ]
-      }
-    },
-    {
-      id: 6,
-      cover: "/images/cover_images/codeswear.jpg",
-      name: "Codeswear",
-      desc: "Codes-Wear is a free and open source e-commerce website built with Next.js.You can use this project as a template for your own e-commerce website.",
-      technologies: [
-        {
-          name: "React",
-          style: "badge_react"
-        },
-        {
-          name: "TailwindCSS",
-          style: "badge_tailwind"
-        },
-        {
-          name: "Next.js",
-          style: "badge_nextjs"
-        }
-      ],
-      links: {
-        github: "https://github.com/Adarshkrtiwar",
-        live: "https://codes-wear2.vercel.app/"
-      },
-      details: {
-        title: "Codeswear",
-        desc: "I created this e-commerce project while learning Next.js. It served as my real-world project to grasp Next.js concepts. I learned how to handle authentication, build a full-stack app with Next.js, work with API routes, and create a cart in an e-commerce app. This project provided me with valuable hands-on experience.",
-        features: [
-          "👥 Create & Login account",
-          "🔑 Forgot password functionality",
-          "🔒 Change password securely",
-          "🛒 Add items into the cart",
-          "💳 Seamless checkout process",
-          "📦 View & Manage orders",
-          "🚪 Logout functionality"
-        ]
+        problem: "Estimate fair real-estate prices from structured listing data.",
+        solution: "Regression models with hyperparameters tuned using GridSearchCV.",
+        features: ["Regression with GridSearchCV hyperparameter tuning", "Reached 81.8% accuracy"]
       }
     }
   ],
-  android_projects: [
-    {
-      id: 0,
-      name: "Goal Galaxy",
-      desc: "Goal-Galaxy is a beautifully crafted Todo-List app built with React-Native, Expo-Router, TailwindCSS and Appwrite. This app will help you manage your todos effectively with its simplicity in handling tasks.",
-      icon: "https://raw.githubusercontent.com/fazle-rabbi-dev/Goal-Galaxy/main/assets/images/icon.png",
-      date: "May 2024",
-      link: "https://github.com/Adarshkrtiwar",
-      technologies: ["React-Native"]
-    },
-    {
-      id: 1,
-      name: "Evil Text",
-      desc: "Evil Text is a text repeater app for android.",
-      icon: "https://user-images.githubusercontent.com/71178740/216031683-c7a3f188-0225-484f-b333-08935174b70e.png",
-      date: "January 2023",
-      link: "https://github.com/Adarshkrtiwar",
-      technologies: ["Java"]
-    },
-    {
-      id: 2,
-      name: "Random Color",
-      desc: "Random color generator app",
-      icon: "https://user-images.githubusercontent.com/71178740/216031553-e06915af-0a27-4ac4-b4d6-3ae3f6419a04.png",
-      date: "January 2023",
-      link: "https://github.com/Adarshkrtiwar",
-      technologies: ["Java"]
-    }
-  ],
-  misc_projects: [
-    {
-      id: 1,
-      name: "create-swiftstart",
-      desc: "Automate the setup of Vite-React & Next.js projects with a pre-designed boilerplate structure using create-swiftstart. This tool saves your time and provides a clean starting point for your React or Next.js applications.",
-      link: "https://github.com/Adarshkrtiwar",
-      date: "October, 2023"
-    },
-    {
-      id: 2,
-      name: "generate-expressjs-app",
-      desc: "Automate the setup of Express.js Api projects with a pre-designed boilerplate structure using generate-expressjs-app.This tool saves your time and provides a clean starting point for your express.js applications.",
-      link: "https://github.com/Adarshkrtiwar",
-      date: "February, 2024"
-    }
-  ],
-  more_projects: "https://github.com/Adarshkrtiwar"
+  more_projects: links.github
 };

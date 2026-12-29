@@ -3,100 +3,72 @@ import Link from "next/link";
 import { MoveUpRight } from "lucide-react";
 import { PageTitle, SeoMetadata } from "@/components";
 import { skillPageData, site_metadata } from "@/constants";
-const { Proficient, Comfortable, others, intro } = skillPageData;
+const { Proficient, categories, intro, exploring } = skillPageData;
 
 const Skills = () => {
   return (
-    <section className="sm:max-w-3xl">
-      <SeoMetadata
-        title={site_metadata?.skill?.title}
-        desc={site_metadata?.skill?.desc}
-      />
-
-      {/* Gradient Effect */}
+    <section className="sm:max-w-3xl w-full">
+      <SeoMetadata title={site_metadata.skill.title} desc={site_metadata.skill.desc} />
       <div className="skill_page_gradient"></div>
 
-      <PageTitle title="My technical expertise" effect="purple" />
+      <PageTitle title="Technical skills" effect="purple" />
+      <p className="info">{intro}</p>
 
-      <p className="info">{intro || ""}</p>
-
-      {/* Proficient With */}
-      <div className="md:mt-10 md:flex md:gap-4">
-        <div className="my-6 md:w-7/12">
-          <h2 className="sub_heading text-center">Proficient with ⚡</h2>
-          <ul className="mt-4 grid grid-cols-6 ">
-            {Proficient?.map(skill => (
-              <li
-                key={skill.id}
-                className="group flex flex-col justify-center items-center"
-              >
-                <Image
-                  className={`${
-                    ["Next.js", "Flask", "Expressjs"].includes(skill.name) &&
-                    "dark:bg-light_2 dark:rounded-full"
-                  } ${
-                    skill.name === "Firebase" && "w-10 h-10"
-                  } transition duration-500 hover:scale-125`}
-                  src={`/images/${skill.icon}`}
-                  width={40}
-                  height={40}
-                  alt={skill.name}
-                />
-                <span className="text_tiny font-light opacity-0 group-hover:opacity-100">
-                  {skill.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Comfortable With */}
-        <div className="my-6 md:flex-1">
-          <h2 className="sub_heading text-center">Comfortable with 🛠️</h2>
-          <ul className="mt-4 grid grid-cols-6">
-            {Comfortable?.map(skill => (
-              <li
-                key={skill.id}
-                className="group flex flex-col justify-center items-center"
-              >
-                <Image
-                  className={`${skill.name === "Zustand" && "rounded-full"} ${
-                    skill.name === "Nextauth.js" && "w-10 h-10"
-                  } transition duration-500 hover:scale-125`}
-                  src={`/images/${skill.icon}`}
-                  width={40}
-                  height={40}
-                  alt={skill.name}
-                />
-                <span className="text_tiny font-light opacity-0 group-hover:opacity-100">
-                  {skill.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="mt-10 grid md:grid-cols-2 gap-4">
+        {categories.map(cat => (
+          <div
+            key={cat.title}
+            className={`rounded-2xl border p-4 ${
+              cat.highlight
+                ? "md:col-span-2 border-purple-500/40 bg-purple-500/5 dark:border-teal-400/40 dark:bg-teal-400/5"
+                : "border-gray-700/15 bg-white/50 dark:bg-white/5 dark:border-offwhite/20"
+            }`}
+          >
+            <h2 className="font-ranade-bold text-lg text-black dark:text-white flex items-center gap-2">
+              <span>{cat.icon}</span>
+              {cat.title}
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {cat.items.map(item => (
+                <li key={item} className="tech_chip">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {/* Have Strong Foundation */}
-      <div className="my-6">
-        <h2 className="sub_heading text-center">
-          Have a strong foundation in 💪
-        </h2>
-        <ul className="mt-4 flex justify-center items-center flex-wrap gap-2">
-          {others?.map(skill => (
-            <li key={skill.name} className="px-4 py-1 bg-gray-700/10 rounded shadow-2xl flex gap-2 items-center dark:bg-gray-800">
-              <span>{skill.icon}</span>
-              {skill.name}
+      <div className="mt-4 rounded-2xl border border-dashed border-gray-700/25 p-4 dark:border-offwhite/25">
+        <h2 className="font-ranade-bold text-black dark:text-white">🔭 Currently exploring</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {exploring.map(item => (
+            <li key={item} className="text-xs rounded-full px-2.5 py-1 border border-gray-700/20 dark:border-offwhite/25">{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="my-12">
+        <h2 className="sub_heading text-center">Everyday stack ⚡</h2>
+        <ul className="mt-4 grid grid-cols-6 gap-y-4">
+          {Proficient.map(skill => (
+            <li key={skill.id} className="group flex flex-col justify-center items-center">
+              <Image
+                className={`${["Next.js", "Expressjs"].includes(skill.name) ? "dark:bg-light_2 dark:rounded-full" : ""} transition duration-500 hover:scale-125`}
+                src={`/images/${skill.icon}`}
+                width={40}
+                height={40}
+                alt={skill.name}
+              />
+              <span className="text_tiny font-light opacity-0 group-hover:opacity-100">{skill.name}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <Link className="mt-10 inline-block" href="/projects">
-        <button className="btn_link" type="button">
+      <Link className="inline-block" href="/projects">
+        <span className="btn_link">
           My projects
           <MoveUpRight size={18} />
-        </button>
+        </span>
       </Link>
     </section>
   );

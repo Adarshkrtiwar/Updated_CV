@@ -8,7 +8,7 @@ import {
   Flame,
   Moon,
   Sun,
-  Globe
+  Briefcase
 } from "lucide-react";
 import { useRouter } from "next/router";
 import { navLinks } from "@/constants";
@@ -20,9 +20,9 @@ export const Header = () => {
   const { isDarkMode, toggleDarkMode } = useThemeContext();
   
   return (
-    <header className="fixed z-50 top-0 w-full bg-[#f8f8ff] shadow rounded-b-2xl h-16 px-8 dark:bg-[#161d27]">
+    <header className="fixed z-50 top-0 w-full bg-[#f8f8ff] shadow rounded-b-2xl h-16 px-2 sm:px-8 dark:bg-[#161d27]">
       <nav className="h-full w-full overflow-auto text-center">
-        <ul className="h-full inline-flex md:flex gap-4 justify-center items-center">
+        <ul className="h-full inline-flex md:flex gap-1 sm:gap-4 justify-center items-center">
           <li onClick={toggleDarkMode} className="dark:text-offwhite">
             {isDarkMode ? <Sun /> : <Moon />}
           </li>
@@ -50,14 +50,14 @@ export const Header = () => {
                   <Lightbulb />
                 ) : name === "Projects" ? (
                   <Flame />
-                ) : name === "Blogs" ? (
-                  <Globe />
+                ) : name === "Experience" ? (
+                  <Briefcase />
                 ) : name === "Home" ? (
                   <Home />
                 ) : (
                   <MessagesSquare />
                 )}
-                <span className="text-sm font-light">{name}</span>
+                <span className="text-[11px] sm:text-sm font-light">{name}</span>
               </Link>
             </li>
           ))}

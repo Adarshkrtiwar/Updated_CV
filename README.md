@@ -1,43 +1,31 @@
-# My Portfolio
+# Adarsh Kr Tiwari — Full-Stack AI Engineer / Forward Deployed Engineer
 
-<img src="./public/images/cover_images/dev-portfolio.jpg" alt="Fazle's Portfolio" />
+Personal portfolio: https://updated-cv-three.vercel.app/
 
-My personal portfolio website built with Next.js & Tailwind CSS. Explore my projects, skills, and journey as a MERN stack developer. Let's connect and build the future together
+Full-Stack AI Engineer with 3.5+ years of owning production systems end to end, from client requirements and architecture to deployment and reliability.
 
-## About Me
+- **FixCars.ai** (https://fixcars.ai): a live multi-agent LLM product (LangGraph, 6 GPT-4o function-calling tools, RAG, vision, voice)
+- Co-lead a 10-engineer team at BuilderMonkey delivering client platforms on NestJS, Next.js, PostgreSQL, Redis and AWS for 10,000+ active users
+- 400+ production APIs · p95 320 ms → 180 ms · 99.9% uptime across 7 domains · releases 2 h → 15 min
 
-I am Adarsh kr Tiwari, a web enthusiast from New delhi , deeply in love with coding and transforming ideas into web applications. My expertise lies in the MERN stack, and I'm on a mission to become a modern full stack developer.
+## Site structure
 
-## 🔴 Unveiling the Journey of Building This Portfolio
-> [!Note]
-> In my quest to design my portfolio, I faced the challenge of limited design knowledge. After exploring various portfolios for inspiration, I finally crafted mine using Next.js and Tailwind CSS. This journey taught me the importance of perseverance and adaptability, showcasing my commitment to enhancing both coding and design skills in the ever-evolving world of web development.
+| Page | Content source |
+| --- | --- |
+| Home | `constants/page-data/home.js` |
+| About | `constants/page-data/about.js` |
+| Experience | `constants/page-data/experience.js` |
+| Skills | `constants/page-data/skills.js` |
+| Projects | `constants/page-data/projects.js` |
+| Contact | `constants/page-data/contact.js` |
 
-### Project Created at
-- 🗓 *Dec 2024 - Jan 2025*
+All copy lives in `constants/page-data/`. Edit those files to update the site.
 
-### Technologies Used 🛠️
+## Run locally
 
-- Next.js
-- Tailwind CSS
-- React-Spring
-- React-Hot-Toast
-- sweetalert2
+```bash
+npm install
+npm run dev
+```
 
-### Key Features
-
-- **💡 Skills:** Check out my proficiency in web development technologies.
-- **🎯 Projects:** Explore a collection of full-stack projects.
-- **✍️ Blogs:** Dive into insightful tech blogs I've written.
-- **☎️ Contact:** Connect with me for collaborations, inquiries, or discussions.
-
-### Live Demo 🎉
-Explore the live version of this Portfolio [here](https://updated-cv-three.vercel.app/?source=portfolio_repo).
-
-### 📬 Connect with me
-> Let's connect! Reach out for collaborations, projects, or just a friendly chat.
-
-
-
-
-
-*Feel free to explore, contribute, and get inspired!*
+Built with Next.js, Tailwind CSS and react-spring. Deployed on Vercel.

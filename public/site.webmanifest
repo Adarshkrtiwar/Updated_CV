@@ -1,6 +1,6 @@
 {
-  "name": "Adarsh Tiwari",
-  "short_name": "Adarsh Tiwari ",
+  "name": "Adarsh Kr Tiwari | AI Engineer",
+  "short_name": "Adarsh Tiwari",
   "icons": [
     {
       "src": "favicon.ico",
@@ -19,7 +19,7 @@
     }
   ],
   "start_url": ".",
-  "theme_color": "#f8f8f8",
+  "theme_color": "#7c3aed",
   "background_color": "#f8f8f8",
   "display": "standalone"
 }

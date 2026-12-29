@@ -1,8 +1,1 @@
-export const navLinks = [
-  "Home",
-  "About",
-  "Skills",
-  "Projects",
-  "Blogs",
-  "Contact"
-];
+export const navLinks = ["Home", "About", "Experience", "Skills", "Projects", "Contact"];
