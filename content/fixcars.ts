@@ -1,3 +1,6 @@
+/** Set to true to publish the "One run, start to finish" section. */
+export const publishRun: boolean = false;
+
 /**
  * A guest run on https://fixcars.ai, 29 December 2026 (UTC).
  * Values are copied from the metadata the API returned with the turn.

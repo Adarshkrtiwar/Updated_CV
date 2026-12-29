@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Diagram } from "@/components/Diagram";
 import { Reveal } from "@/components/Reveal";
-import { failures, outcomes, run } from "@/content/fixcars";
+import { failures, outcomes, publishRun, run } from "@/content/fixcars";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "FixCars.ai case study",
-  description: "How the FixCars.ai diagnostic agent is built: LangGraph, six GPT-4o tools, retrieval, vision and voice, with one real run.",
+  description: "How the FixCars.ai diagnostic agent is built: LangGraph, six GPT-4o tools, retrieval, vision and voice.",
   alternates: { canonical: "/fixcars" },
 };
 
@@ -42,6 +42,7 @@ export default function FixCars() {
         </div>
       </section>
 
+      {publishRun && (
       <Reveal className="section">
         <h2 className="h2">One run, start to finish</h2>
         <p className="mt-4">
@@ -101,6 +102,7 @@ export default function FixCars() {
           </p>
         </div>
       </Reveal>
+      )}
 
       {failures.length > 0 && (
         <Reveal className="section">
