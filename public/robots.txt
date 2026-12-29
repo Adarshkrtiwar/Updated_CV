@@ -1,7 +1,0 @@
-# https://www.robotstxt.org/robotstxt.html
-User-agent: *
-Disallow:
-Disallow: /*.json
-Crawl-delay: 60
-
-Sitemap: https://adarsh-kr-tiwari.vercel.app//sitemap.xml
