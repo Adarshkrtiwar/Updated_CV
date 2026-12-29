@@ -93,6 +93,16 @@
   .link:hover {
     text-decoration-color: var(--accent);
   }
+  /* 44px touch targets wherever the layout is the small-screen one */
+  .tap {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (max-width: 1023px) {
+    .tap {
+      min-height: 44px;
+    }
+  }
   .section {
     margin-top: 96px;
     padding-top: 40px;

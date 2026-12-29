@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
-import { site, skills } from "@/content/site";
+import { skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Background, tools, open source and contact details.",
+  description: "Two years as the only web engineer at a dairy company, now client delivery at BuilderMonkey. Tools, open source and education.",
   alternates: { canonical: "/about" },
 };
 
 export default function About() {
   return (
     <>
+      <Hero>
       <h1 className="h1">About</h1>
       <div className="mt-6 space-y-4">
         <p>
@@ -21,11 +23,8 @@ export default function About() {
           At BuilderMonkey I sit between the client and the build. I take the requirements, design the system, ship it
           and run it afterwards.
         </p>
-        <p>
-          I’m looking for a forward deployed or AI engineering role. Write to me at{" "}
-          <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
       </div>
+      </Hero>
 
       <Reveal className="section">
         <h2 className="h2">Tools I use</h2>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Rail } from "@/components/Rail";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -31,12 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-paper focus:px-3 focus:py-2">
           Skip to content
         </a>
-        <div className="max-w-[1100px] px-5 pb-24 sm:px-8 lg:ml-[max(0px,calc((100vw-1100px)*0.3))]">
+        <div className="max-w-[1164px] px-5 sm:px-8 lg:ml-[max(0px,calc((100vw-1164px)*0.3))]">
           <Header />
-          <div className="pt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_216px] lg:gap-x-16 lg:pt-16">
-            <main id="main" tabIndex={-1} className="min-w-0 outline-none">{children}</main>
-            <Rail />
-          </div>
+          <main id="main" tabIndex={-1} className="pt-14 outline-none lg:pt-16">{children}</main>
+          <Footer />
         </div>
       </body>
     </html>

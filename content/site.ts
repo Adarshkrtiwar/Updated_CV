@@ -3,10 +3,10 @@ export const site = {
   name: "Adarsh Kr Tiwari",
   role: "Full-stack AI engineer",
   company: "BuilderMonkey",
-  location: "Deoria, Uttar Pradesh, India",
-  availability: "30 days’ notice, negotiable",
+  location: "India · open to relocation",
   seeking: "Forward deployed and AI engineering roles",
   email: "adarsh7576061625@gmail.com",
+  whatsapp: "https://wa.me/916377544705",
   github: "https://github.com/Adarshkrtiwar",
   linkedin: "https://www.linkedin.com/in/adarsh-kr-tiwari-381002218",
   fixcars: "https://fixcars.ai",
@@ -44,7 +44,7 @@ export const projects: { title: string; line: string; stack: string; links: [lab
     title: "BrandSetu",
     line: "Site for a Mumbai web and marketing agency, with a project scope builder and a WhatsApp link generator.",
     stack: "Next.js, Tailwind CSS, Vercel",
-    links: [["brandsetu-two.vercel.app", "https://brandsetu-two.vercel.app"]],
+    links: [["brandsetu-agency.vercel.app", "https://brandsetu-agency.vercel.app"]],
   },
 ];
 

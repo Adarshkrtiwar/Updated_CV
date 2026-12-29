@@ -1,40 +1,33 @@
-/** Set to true to publish the "One run, start to finish" section. */
-export const publishRun: boolean = false;
-
 /**
- * A guest run on https://fixcars.ai, 29 December 2026 (UTC).
- * Values are copied from the metadata the API returned with the turn.
+ * Everything in [SQUARE BRACKETS] is waiting for a real value.
+ * Fill these from logs and evaluation notes. An interviewer will ask about each one.
  */
-export const run = {
-  date: "29 December 2026",
-  input:
-    "2015 Honda Civic 1.8L, 98,000 miles. Shakes at idle, worse with the AC on. Check engine light is on and a code reader shows P0301.",
-  stages: ["understanding", "matching_cases", "writing", "finalizing"],
-  causes: [
-    { cause: "Worn spark plug", system: "Ignition system", confidence: "0.9" },
-    { cause: "Ignition coil failure", system: "Ignition system", confidence: "0.8" },
-    { cause: "Possible valve clearance out of specification", system: "Valve train", confidence: "0.7" },
-  ],
-  record: [
-    ["diagnosisMode", "heuristic"],
-    ["documentsQueried", "0"],
-    ["evidenceConfidence", "0.2"],
-    ["safeToDrive", "false"],
-    ["estimatedCost", "$150–900, likely $563"],
-    ["cost source", "ai_estimate"],
-  ],
-};
 
-/**
- * "What broke and what I changed". The section renders once this has entries.
- * Only add failures that really came up in evaluation: an interviewer will ask.
- */
-export const failures: { broke: string; cause: string; change: string }[] = [];
+/** One real case. Add or remove steps to match the tools that actually fired. */
+export const trace: { step: string; value: string[]; note: string }[] = [
+  { step: "input", value: ["[WHAT THE DRIVER TYPED OR SAID]"], note: "[TEXT, PHOTO OR VOICE, AND THE VEHICLE]" },
+  { step: "step 1", value: ["[TOOL NAME]", "[WHAT IT RETURNED]"], note: "[WHY THE AGENT CALLED IT]" },
+  { step: "step 2", value: ["[TOOL NAME]", "[WHAT IT RETURNED]"], note: "[WHY THE AGENT CALLED IT]" },
+  { step: "step 3", value: ["[TOOL NAME]", "[WHAT IT RETURNED]"], note: "[WHY THE AGENT CALLED IT]" },
+  { step: "retrieval", value: ["[PASSAGES RETURNED]", "[SOURCE]"], note: "[WHAT THE AGENT USED FROM THEM]" },
+  { step: "output", value: ["[RANKED CAUSES]", "[COST ESTIMATE]"], note: "[REPAIR STEPS]" },
+];
 
-export const outcomes = [
+/** Three or four failures found during evaluation. */
+export const failures: { failure: string; why: string; fix: string }[] = [
+  { failure: "[WHAT WENT WRONG, NAMING THE TOOL OR STEP]", why: "[ACTUAL CAUSE]", fix: "[PROMPT, TOOL-SCHEMA OR GUARDRAIL CHANGE]" },
+  { failure: "[WHAT WENT WRONG, NAMING THE TOOL OR STEP]", why: "[ACTUAL CAUSE]", fix: "[PROMPT, TOOL-SCHEMA OR GUARDRAIL CHANGE]" },
+  { failure: "[WHAT WENT WRONG, NAMING THE TOOL OR STEP]", why: "[ACTUAL CAUSE]", fix: "[PROMPT, TOOL-SCHEMA OR GUARDRAIL CHANGE]" },
+];
+
+export const measured = [
+  ["[X]%", "top-ranked cause correct on evaluated cases"],
+  ["[X]", "cases in the evaluation set"],
+  ["[X]s", "median time to full answer"],
+  ["[X]", "entry points in production use (text / photo / voice)"],
+];
+
+export const context = [
   ["status", "live on web, iOS and Android"],
-  ["entry points", "text, photo, voice"],
-  ["tools", "6"],
-  ["evaluation", "real diagnosis cases, failures reviewed by type"],
-  ["my part", "architecture, build, deployment, operation"],
+  ["my role", "architecture, build, deployment, operation"],
 ];

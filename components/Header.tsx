@@ -20,8 +20,8 @@ function toggleTheme() {
 export function Header() {
   const path = usePathname();
   return (
-    <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-rule py-5 text-[15px]">
-      <nav aria-label="Main" className="flex flex-wrap gap-x-4 sm:gap-x-6">
+    <header className="flex flex-wrap items-center gap-x-3 border-b border-rule py-2 lg:py-5 text-[15px]">
+      <nav aria-label="Main" className="flex flex-wrap gap-x-3 sm:gap-x-6">
         {LINKS.map(([href, label]) => {
           const active = path === href;
           return (
@@ -29,14 +29,14 @@ export function Header() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`border-b py-1.5 ${active ? "border-accent" : "border-transparent text-muted hover:text-ink"}`}
+              className={`tap max-lg:min-w-11 ${active ? "" : "text-muted hover:text-ink"}`}
             >
-              {label}
+              <span className={`border-b py-1.5 ${active ? "border-accent" : "border-transparent"}`}>{label}</span>
             </Link>
           );
         })}
       </nav>
-      <button type="button" onClick={toggleTheme} className="cursor-pointer ml-auto py-1.5 text-muted hover:text-ink">
+      <button type="button" onClick={toggleTheme} className="tap ml-auto cursor-pointer justify-end py-1.5 max-lg:min-w-11 text-muted hover:text-ink">
         <span className="dark:hidden">Dark<span className="sr-only sm:not-sr-only"> mode</span></span>
         <span className="hidden dark:inline">Light<span className="sr-only sm:not-sr-only"> mode</span></span>
       </button>
